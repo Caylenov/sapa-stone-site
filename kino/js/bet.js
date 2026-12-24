@@ -36,7 +36,8 @@
     $$('.stack article>img').forEach(function (i) { gsap.fromTo(i, { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: i.parentNode, start: 'top bottom', end: 'top top', scrub: true } }); });
   }
   $$('.zh li').forEach(function (l) { ScrollTrigger.create({ trigger: l, start: 'top 72%', onEnter: function () { l.classList.add('lit'); }, onLeaveBack: function () { l.classList.remove('lit'); } }); });
-  [['.tan', 'd'], ['.stack', 'd'], ['.mat', 'l'], ['.zh', 'd'], ['.end', 'd']].forEach(function (z) { ScrollTrigger.create({ trigger: z[0], start: 'top 40px', end: 'bottom 40px', onToggle: function (s) { if (z[0] === '.mat' || z[0] === '.zh') plain = s.isActive ? z[0] : (plain === z[0] ? '' : plain); if (!plain) $('.top').classList.remove('away'); if (s.isActive) zone = z[1]; else if (z[0] === '.tan' && s.direction < 0) zone = ''; dark(); } }); });
+  var zs = [['.tan', 'd'], ['.stack', 'd'], ['.mat', 'l'], ['.zh', 'd'], ['.end', 'd']].map(function (z) { return { s: z[0], c: z[1], t: ScrollTrigger.create({ trigger: z[0], start: 'top 40px', end: 'bottom 40px', onToggle: zones }) }; });
+  function zones() { zone = ''; plain = ''; (zs || []).forEach(function (z) { if (z.t.isActive) { zone = z.c; if (z.s === '.mat' || z.s === '.zh') plain = z.s; } }); if (!plain) $('.top').classList.remove('away'); dark(); }
 
   /* мәтінді бөлімдерде шапка төмен түскенде жиналады */
   var top = $('.top'); ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (s) { top.classList.toggle('away', !!plain && s.direction > 0); } });
