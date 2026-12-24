@@ -4,60 +4,19 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--sky-top:#4f73be;--sky-low:#6289d2;--ink:#14202b;--soft:#51606d;--paper:#fff;--roof:#1d2329;--sun:#f5a21b;--f:"Commissioner",system-ui,sans-serif;--g:clamp(20px,4.6vw,72px)}
-*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}html{scroll-behavior:smooth}
-body{font:400 18px/1.55 var(--f);color:var(--ink);background:var(--paper)}
-img{display:block;width:100%;height:auto}a{color:inherit}
-h1,h2{font-weight:500;letter-spacing:-.025em;line-height:1.06;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-h2{font-size:clamp(34px,4.6vw,68px)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.top{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:32px;padding:22px var(--g);color:#fff}
-.logo{display:flex;align-items:center;gap:11px;font-weight:600;font-size:19px;text-decoration:none;margin-right:auto}.logo img{width:27px}
-.top nav{display:flex;gap:28px}.top nav a,.tel{text-decoration:none;font-size:17px}.top nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:5px}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,54vw);min-height:min(100svh,980px);background:linear-gradient(var(--sky-top),var(--sky-low) 70%);color:#fff}
-.say{align-self:end;padding:120px 0 clamp(40px,7vh,84px) var(--g);position:relative;z-index:2}
-h1{font-size:clamp(44px,5vw,88px);margin-right:20px}
-.say p{font-size:clamp(20px,1.6vw,25px);line-height:1.42;font-weight:500;max-width:25em;margin:26px 40px 32px 0}
-.pic{position:relative;overflow:hidden}.pic img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 34%}
-.btn{display:inline-block;padding:17px 28px 18px;font-weight:600;font-size:18px;line-height:1.2;text-decoration:none;background:var(--sun);color:#17120a}
-.btn:hover{background:#ffb63f}.btn:active{background:#e4930f}
-.txt{font-weight:500;text-underline-offset:6px;text-decoration-thickness:1px;margin-left:24px;white-space:nowrap}
-.lead{padding:clamp(80px,11vw,176px) var(--g);max-width:1500px;margin:auto}
-.lead p{font-size:clamp(28px,3.9vw,60px);line-height:1.18;letter-spacing:-.02em;max-width:21em;text-wrap:pretty}
-figure figcaption{padding:16px var(--g) 0;font-size:18px;color:var(--soft);max-width:46em}
-.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(20px,6vw,110px);padding:clamp(64px,9vw,150px) var(--g);max-width:1640px;margin:auto;align-items:end}
-.pair figure figcaption{padding:14px 0 0}.pair figure:last-child{padding-bottom:clamp(0px,9vw,150px)}
-.second{background:var(--roof);color:#fff;padding-bottom:clamp(64px,8vw,120px)}.second figcaption{color:#c6ced6}
-.second .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;padding-top:14px}.second .two img{height:100%;object-fit:cover}
-.proj{padding:clamp(80px,10vw,160px) var(--g);max-width:1640px;margin:auto}
-.proj .row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px 60px;align-items:end;margin-bottom:42px}.proj .row p{color:var(--soft);font-size:19px;max-width:30em}
-.cmp{position:relative;aspect-ratio:16/9;--x:50%;overflow:hidden;touch-action:pan-y}.cmp img{position:absolute;inset:0;height:100%;object-fit:cover}.cmp .after{clip-path:inset(0 0 0 var(--x))}
-.cmp:after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1px;background:#fff;pointer-events:none}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}.cmp:focus-within{outline:3px solid var(--sun);outline-offset:3px}
-.under{display:flex;justify-content:space-between;gap:20px;padding-top:12px;font-size:17px;color:var(--soft)}.under span:last-child{text-align:right}
-.end{background:linear-gradient(var(--sky-low),var(--sky-top));color:#fff;padding:clamp(80px,11vw,170px) var(--g) 40px}
-.end .phone{display:block;font-size:clamp(38px,9.2vw,152px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none;margin:34px 0 46px;white-space:nowrap}
-.foot{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:clamp(70px,9vw,130px);font-size:17px;font-weight:500}
-@media(max-width:820px){body{font-size:17px}.top nav,.top .tel{display:none}.top{padding:18px 20px}
-.hero{display:block;min-height:0;background:var(--sky-top)}.say{padding:92px 20px 0}h1{font-size:clamp(40px,11.6vw,60px);margin:0}.say p{margin:16px 0 22px;font-size:19px}
-.txt{display:none}.btn{padding:16px 22px 17px}
-.pic{height:auto;overflow:visible;margin-top:-6vw}.pic img{position:static;height:125vw;object-position:50% 12%;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
-.pair,.proj .row,.second .two{grid-template-columns:minmax(0,1fr)}.pair figure:first-child{margin-right:-20px}.pair figure:last-child{margin-right:18vw;padding:0}.cmp{aspect-ratio:4/3.4;margin:0 -20px}.under{font-size:16px}.front img{aspect-ratio:1/1;object-fit:cover;object-position:62% 50%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
-<header class="top"><a class="logo" href="#"><img src="img/logo.png" alt="">Sapa Stone</a><nav><a href="#uyler">Үйлер</a><a href="#zhoba">Жоба</a><a href="#bailanys">Байланыс</a></nav><a class="tel" href="tel:+77080115050">+7 708 011 50 50</a></header>
+<link rel="stylesheet" href="1.css"></head><body>
+<header class="top "><a class="logo" href="1-aspan.html"><img src="img/logo.png" alt="">Sapa Stone</a><nav class="full" aria-label="Негізгі мәзір"><a href="1-uyler.html">Үйлер</a><a href="1-material.html">Материалдар</a><a href="1-zhumys.html">Жұмыс тәртібі</a><a href="1-bailanys.html">Байланыс</a></nav><a class="tel" href="tel:+77080115050">+7 708 011 50 50</a><details class="menu"><summary>Мәзір</summary><nav aria-label="Мәзір"><a href="1-uyler.html">Үйлер</a><a href="1-material.html">Материалдар</a><a href="1-zhumys.html">Жұмыс тәртібі</a><a href="1-bailanys.html">Байланыс</a><a href="tel:+77080115050">+7 708 011 50 50</a></nav></details></header>
 <main>
-<section class="hero"><div class="say"><h1>Үйіңіздің сыртын толық жасаймыз</h1><p>Жобасын дайындап, материалын әкеліп, өзіміз қаптаймыз. Шымкент, Түркістан облысы, Қызылорда, Тараз, Алматы.</p><a class="btn" href="https://wa.me/77080115050?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D2%AE%D0%B9%D1%96%D0%BC%D0%BD%D1%96%D2%A3%20%D1%81%D1%83%D1%80%D0%B5%D1%82%D1%96%D0%BD%20%D0%B6%D1%96%D0%B1%D0%B5%D1%80%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Үйдің суретін жіберу</a><a class="txt" href="#uyler">Үйлерді көру</a></div>
+<section class="hero"><div class="say"><h1>Үйіңіздің сыртын толық жасаймыз</h1><p>Жобасын дайындап, материалын әкеліп, өзіміз қаптаймыз. Шымкент, Түркістан облысы, Қызылорда, Тараз, Алматы.</p><a class="btn" href="https://wa.me/77080115050?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D2%AE%D0%B9%D1%96%D0%BC%D0%BD%D1%96%D2%A3%20%D1%81%D1%83%D1%80%D0%B5%D1%82%D1%96%D0%BD%20%D0%B6%D1%96%D0%B1%D0%B5%D1%80%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Үйдің суретін жіберу</a><a class="txt" href="1-uyler.html">Үйлерді көру</a></div>
 <div class="pic"><picture><source media="(max-width:820px)" srcset="img/b-ugol-m.webp"><img src="img/b-ugol.webp" width="1500" height="2667" alt="Sapa Stone жасаған екі қабатты үй: ақ қабырға, қоңыр-графит клинкер, тас баспалдақ"></picture></div></section>
 <section class="lead"><p>Қабырға, клинкер, карниз, цоколь, баспалдақ, қоршау. Бәрін өзіміз жасаймыз, сондықтан үй бір қолдан шыққандай тұрады.</p></section>
 <section id="uyler">
 <figure class="front"><img src="img/b-perednii.webp" width="1800" height="1312" loading="lazy" alt="Екі қабатты үйдің алдыңғы жағы"><figcaption>Екі қабатты үй. Қабырғасы ақ декоративті сылақ, терезе арасы қоңыр-графит клинкер, цоколі мен баспалдағы тас.</figcaption></figure>
 <div class="pair"><figure><img src="img/b-kolonna.webp" width="1100" height="1642" loading="lazy" alt="Бағана, клинкер және тас цоколь"><figcaption>Бағананың асты клинкермен қапталған, одан төмен тас цоколь.</figcaption></figure><figure><img src="img/b-klinker.webp" width="964" height="1428" loading="lazy" alt="Терезе арасындағы клинкер"><figcaption>Клинкер әр түсті: графит пен қоңыр аралас.</figcaption></figure></div>
 <div class="second"><figure><img src="img/a-aula.webp" width="1713" height="1020" loading="lazy" alt="Бір қабатты үй, кең аула"></figure><div class="two"><img src="img/a-kireberis.webp" width="1800" height="1078" loading="lazy" alt="Кіреберіс, баспалдақ, навес төбесі"><img src="img/a-terezeler.webp" width="1400" height="1422" loading="lazy" alt="Терезелер мен қара цоколь"></div><figure><figcaption>Бір қабатты үй, кең аулалы. Ақ қабырға, қара цоколь, терезе үстінде клинкер белдеу. Навес төбесі де сол стильде.</figcaption></figure></div>
-</section>
+<p class="more"><a href="1-uyler.html">Барлық үйлерді көру</a></p></section>
 <section class="proj" id="zhoba"><div class="row"><h2>Алдымен жобасын көресіз</h2><p>Үйдің қазіргі суретін жібересіз, біз сол үйдің жаңа түрін компьютерде жасап көрсетеміз. Түсін де, материалын да осы кезде таңдайсыз.</p></div>
 <div class="cmp" data-cmp><img src="img/p1-bylo.webp" loading="lazy" alt="Үйдің қазіргі түрі"><img class="after" src="img/p1-rait.webp" loading="lazy" alt="Сол үйдің жобасы"><input type="range" min="0" max="100" value="50" aria-label="Қазіргі түрі мен жобасын салыстыру"></div><div class="under"><span>Қазіргі түрі</span><span>Жобасы, әлі салынбаған</span></div></section>
 </main>
 <footer class="end" id="bailanys"><h2>Қысты бос жібермейік: жобасын қазір келісіп, көктемде бастаймыз</h2><a class="phone" href="tel:+77080115050">+7 708 011 50 50</a><a class="btn" href="https://wa.me/77080115050">WhatsApp-қа жазу</a><div class="foot"><span>Шымкент, Арғынбеков көшесі, 78/12а</span><a href="https://www.instagram.com/sapa_stone/">Instagram: sapa_stone</a></div></footer>
-<script src="salystyru.js"></script></body></html>
+<a class="stick" href="https://wa.me/77080115050?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D2%AE%D0%B9%D1%96%D0%BC%D0%BD%D1%96%D2%A3%20%D1%81%D1%83%D1%80%D0%B5%D1%82%D1%96%D0%BD%20%D0%B6%D1%96%D0%B1%D0%B5%D1%80%D0%B5%D0%B9%D1%96%D0%BD%20%D0%B4%D0%B5%D0%BF%20%D0%B5%D0%B4%D1%96%D0%BC.">WhatsApp-қа жазу</a><script src="ortaq.js"></script><script src="salystyru.js"></script></body></html>
