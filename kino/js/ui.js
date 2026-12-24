@@ -3,7 +3,7 @@
 window.Ui = function (cv, src, done) {
   var gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl) return null;
-  var MW = 640, MH = 360, p = { a: 0, b: 0, k: 0, x: .5 }, dirty = true, painting = 0, dead = false;
+  var MW = 640, MH = 482, p = { a: 0, b: 0, k: 0, x: .5 }, dirty = true, painting = 0, dead = false;
 
   /* қолмен сылау маскасы + кеуіп үлгеретін ізі */
   function mk() { var c = document.createElement('canvas'); c.width = MW; c.height = MH; var g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, MW, MH); return [c, g]; }
@@ -16,7 +16,7 @@ window.Ui = function (cv, src, done) {
     g.fillStyle = '#fff'; g.fillRect(0, 0, MW, MH);
     for (var r = 0; r < rows; r++) {
       var y = MH * ys[r], dir = (r + (flip ? 1 : 0)) % 2 ? -1 : 1, t0 = r / rows * .8, n = 4;
-      for (var i = 0; i < n; i++) all.push({ y: y + (rnd() - .5) * 12, x0: dir > 0 ? (i / n) * MW - 40 : MW - (i / n) * MW + 40, len: (MW / n + 90) * dir, t: t0 + i / n * .2 + rnd() * .03, bow: (rnd() - .5) * 46, w: MH * .185 });
+      for (var i = 0; i < n; i++) all.push({ y: y + (rnd() - .5) * 12, x0: dir > 0 ? (i / n) * MW - 40 : MW - (i / n) * MW + 40, len: (MW / n + 90) * dir, t: t0 + i / n * .2 + rnd() * .03, bow: (rnd() - .5) * 46, w: MH * .165 });
     }
     all.sort(function (a, b) { return b.t - a.t; });
     all.forEach(function (s) {
@@ -39,47 +39,51 @@ float L(vec3 c){return dot(c,vec3(.299,.587,.114));}
 float cov(sampler2D m,vec2 u,float p,float e){float t=texture(m,u).r+(n1(u*vec2(70.,150.))-.5)*.014;return smoothstep(t-e,t+e*.4,p*1.14-.05);}
 float box(vec2 u,vec4 r){vec2 a=smoothstep(r.xy-.002,r.xy+.002,u)*(1.-smoothstep(r.zw-.002,r.zw+.002,u));return a.x*a.y;}
 vec3 wet(vec3 base,vec3 next,float c,float d,vec2 g,vec2 u){
-  float inH=smoothstep(.095,.115,u.x)*(1.-smoothstep(.775,.80,u.x));
-  float df=smoothstep(.06,.20,length(base-next))*(1.-smoothstep(.80,.84,u.y))*mix(smoothstep(.605,.625,u.y),smoothstep(.405,.43,u.y),inH);
+  float df=smoothstep(.05,.18,length(base-next))*smoothstep(.050,.058,u.x)*(1.-smoothstep(.918,.927,u.x))*smoothstep(.268,.290,u.y)*(1.-smoothstep(.738,.748,u.y));
+  df*=1.-smoothstep(.07,.15,next.r-next.b)*(1.-smoothstep(.34,.50,L(next)));   /* ағаш төбеге, терезе мен есікке сылақ жақпаймыз */
+  df*=1.-max(max(box(u,vec4(.199,.385,.343,.557)),box(u,vec4(.655,.370,.812,.556))),max(box(u,vec4(.421,.382,.524,.612)),box(u,vec4(.660,.645,.820,.700))));
   float tex=n1(u*vec2(26.,210.)+n1(u*9.)*3.)*.65+n1(u*vec2(700.,520.))*.35;
-  vec3 pl=vec3(.80,.785,.75)*(.80+.16*smoothstep(.1,.6,L(base))+.13*tex);
+  vec3 pl=vec3(.715,.722,.72)*(.80+.16*smoothstep(.1,.6,L(base))+.13*tex);
   pl+=clamp(dot(g,vec2(-.75,-.9))*.20,-.20,.16);              /* жаңа сылақтың қыры жарық пен көлеңке береді */
   vec3 w=mix(next,pl,df*(1.-d));
   return mix(base,w,c);}
 float lamp(vec2 u,vec2 p,vec2 r){vec2 d=(u-p)/r;return exp(-dot(d,d));}
 void main(){
   vec2 u=(s-V.xy)*V.zw,c=clamp(u,vec2(.001,.013),vec2(.999,.996));
-  vec2 px=vec2(1./640.,1./360.);
-  vec3 a=texture(A,c).rgb,k=texture(C,c).rgb,r=texture(R,c).rgb;
+  vec2 px=vec2(1./640.,1./482.);
+  vec3 a=texture(A,c,-.6).rgb,k=texture(C,c,-.6).rgb,r=texture(R,c,-.6).rgb;
   float h=smoothstep(.25,.62,texture(H,c).r+(n1(c*vec2(120.,200.))-.5)*.16),hd=texture(D,c).r;
   float ca=max(h,cov(U,c,P.x,.022)),da=max(smoothstep(.35,.9,hd),cov(U,c,P.x-.15,.07));
   float hx=texture(H,c+vec2(px.x,0)).r-texture(H,c-vec2(px.x,0)).r,hy=texture(H,c+vec2(0,px.y)).r-texture(H,c-vec2(0,px.y)).r;
-  float e=.0032;vec2 ga=vec2(cov(U,c+vec2(e,0),P.x,.022)-cov(U,c-vec2(e,0),P.x,.022),cov(U,c+vec2(0,e*1.7),P.x,.022)-cov(U,c-vec2(0,e*1.7),P.x,.022));
+  float e=.0032;vec2 ga=vec2(cov(U,c+vec2(e,0),P.x,.022)-cov(U,c-vec2(e,0),P.x,.022),cov(U,c+vec2(0,e*1.33),P.x,.022)-cov(U,c-vec2(0,e*1.33),P.x,.022));
   vec3 col=wet(a,k,ca,da,ga+vec2(hx,hy)*1.1,c);
   float cb=cov(W,c,P.y,.022),db=cov(W,c,P.y-.15,.07);
-  vec2 gb=vec2(cov(W,c+vec2(e,0),P.y,.022)-cov(W,c-vec2(e,0),P.y,.022),cov(W,c+vec2(0,e*1.7),P.y,.022)-cov(W,c-vec2(0,e*1.7),P.y,.022));
+  vec2 gb=vec2(cov(W,c+vec2(e,0),P.y,.022)-cov(W,c-vec2(e,0),P.y,.022),cov(W,c+vec2(0,e*1.33),P.y,.022)-cov(W,c-vec2(0,e*1.33),P.y,.022));
   col=wet(col,r,cb,db,gb,c);
   /* кадрдан тыс: аспан жоғары, аула төмен созылады */
   float up=1.-smoothstep(-.03,.16,u.y);vec3 sky=mix(textureLod(A,vec2(mix(c.x,.5,.6),.05),7.).rgb,textureLod(R,vec2(mix(c.x,.5,.6),.05),7.).rgb,max(ca*.0+P.x,P.y));col=mix(col,sky*(1.+.06*u.y),up);
   float dn=smoothstep(.93,1.03,u.y);
   /* кеш */
-  if(P.z>0.){float K=P.z,l=L(col);float isSky=max(up,smoothstep(.50,.66,l)*(1.-smoothstep(.40,.44,c.y)*smoothstep(.100,.110,c.x)*(1.-smoothstep(.773,.781,c.x)))*(1.-smoothstep(.50,.63,c.y)));
+  if(P.z>0.){float K=P.z,l=L(col);float inX=smoothstep(.045,.055,c.x);float isSky=max(up,smoothstep(.52,.66,l)*smoothstep(-.015,.03,col.b-col.r)*(1.-smoothstep(mix(.50,.27,inX),mix(.58,.345,inX),c.y)));
     float yy=clamp(u.y,-.7,1.);
     vec3 night=pow(max(col,0.),vec3(1.22))*vec3(.235,.29,.45);
-    vec3 ns=mix(vec3(.085,.125,.255),vec3(.62,.37,.30),smoothstep(-.35,.56,yy))*(.62+.55*l);
+    vec3 ns=mix(vec3(.085,.125,.255),vec3(.62,.37,.30),smoothstep(-.40,.36,yy))*(.62+.55*l);
     night=mix(night,ns,isSky);
     float w1=smoothstep(.12,.42,K),w2=smoothstep(.30,.60,K),w3=smoothstep(.48,.80,K);
     float gls=smoothstep(.07,.20,l);
-    float win=box(c,vec4(.206,.497,.335,.668))*w1+box(c,vec4(.646,.532,.722,.668))*w2+box(c,vec4(.464,.503,.540,.712))*w3*.8;
+    float win=box(c,vec4(.201,.388,.341,.553))*w1+box(c,vec4(.657,.388,.811,.553))*w2+box(c,vec4(.428,.389,.520,.606))*w1*.9+box(c,vec4(.662,.650,.816,.696))*w3*.6;
     night+=win*gls*vec3(1.,.66,.30)*(.38+.75*l)*(1.-isSky);
     vec2 as=vec2(1.,.5625);vec3 al=pow(max(col,0.),vec3(1.1));float g=0.;
-    vec2 sc=vec2(.034,.115);
-    g+=lamp(c,vec2(.1595,.575),sc)*w2+lamp(c,vec2(.378,.585),sc)*w2+lamp(c,vec2(.414,.567),sc)*w3+lamp(c,vec2(.577,.570),sc)*w3+lamp(c,vec2(.750,.588),sc)*w3;
-    float so=lamp(c,vec2(.474,.47),vec2(.05,.12))+lamp(c,vec2(.525,.47),vec2(.05,.12))+lamp(c,vec2(.577,.47),vec2(.05,.12));
-    float fl=lamp(c,vec2(.49,.80),vec2(.22,.10))*.55;
-    night+=al*vec3(1.35,.82,.40)*(g*1.15+so*.62*w1+fl*w3)*(1.-isSky);
-    vec2 cr=vec2(.0035,.012);float core=lamp(c,vec2(.1595,.572),cr)+lamp(c,vec2(.378,.582),cr)+lamp(c,vec2(.414,.565),cr)+lamp(c,vec2(.577,.568),cr)+lamp(c,vec2(.750,.586),cr);
-    night+=core*vec3(1.,.78,.45)*w3;
+    vec2 sc=vec2(.030,.088);
+    g+=lamp(c,vec2(.1467,.506),sc)*w2+lamp(c,vec2(.618,.506),sc)*w2+lamp(c,vec2(.8644,.506),sc)*w3;
+    vec2 ss=vec2(.062,.088);float so=lamp(c,vec2(.1813,.365),ss)+lamp(c,vec2(.2817,.365),ss)+lamp(c,vec2(.483,.365),ss);
+    vec2 st=vec2(.022,.018);float sp=lamp(c,vec2(.4104,.634),st)+lamp(c,vec2(.537,.634),st)+lamp(c,vec2(.4083,.673),st)+lamp(c,vec2(.5405,.673),st)+lamp(c,vec2(.4055,.719),st)+lamp(c,vec2(.5467,.719),st);
+    float fl=lamp(c,vec2(.476,.80),vec2(.20,.085))*.7;
+    night+=al*vec3(1.35,.82,.40)*(g*1.10+so*.95*w1+fl*w3)*(1.-isSky)+vec3(1.,.62,.26)*sp*w3*(.10+.9*l);
+    vec2 cr=vec2(.0045,.014),cs=vec2(.0085,.0045),cp=vec2(.0035,.0045);
+    float core=(lamp(c,vec2(.1467,.482),cr)+lamp(c,vec2(.1467,.528),cr)+lamp(c,vec2(.618,.482),cr)+lamp(c,vec2(.618,.528),cr))*w2*.55+(lamp(c,vec2(.8644,.482),cr)+lamp(c,vec2(.8644,.528),cr))*w3*.55+(lamp(c,vec2(.1813,.3226),cs)+lamp(c,vec2(.2817,.3226),cs)+lamp(c,vec2(.483,.3226),cs))*w1
+     +(lamp(c,vec2(.4104,.627),cp)+lamp(c,vec2(.537,.627),cp)+lamp(c,vec2(.4083,.666),cp)+lamp(c,vec2(.5405,.666),cp)+lamp(c,vec2(.4055,.712),cp)+lamp(c,vec2(.5467,.712),cp))*w3;
+    night+=core*vec3(1.,.80,.48);
     col=mix(col,night,smoothstep(0.,.62,K));}
   vec3 gd=mix(vec3(.40,.40,.41),vec3(.055,.075,.14),smoothstep(0.,.6,P.z));col=mix(col,gd,dn);
   col+=(n1(gl_FragCoord.xy*1.7+T)-.5)*.018;O=vec4(col,1.);}`;
@@ -92,13 +96,14 @@ void main(){
 
   var view = [0, 0, 1, 1], q = 1, slow = 0, prev = 0;   /* q: құрылғы үлгермесе, сапа біртіндеп төмендейді */
   function fit() {
-    var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(window.devicePixelRatio || 1, 1.75, Math.max(1, 1760 / w)) * q; if (!w) return;
+    var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, 2200 / w)) * q; if (!w) return;
     cv.width = Math.round(w * d); cv.height = Math.round(h * d); gl.viewport(0, 0, cv.width, cv.height); dirty = true;
   }
   function frame() {                          /* кең экранда кадр толық, телефонда үй ірі, камера жылжиды */
     var w = cv.clientWidth, h = cv.clientHeight, wide = w / h > 1.15, ih, iw, x, y;
-    if (wide) { iw = Math.max(w, h * .80 * 16 / 9); ih = iw * 9 / 16; x = (w - iw) / 2; y = Math.min(h - ih, h * .17) ; if (y + ih < h) y = h - ih; if (y > h * .20) y = h * .20; }
-    else { ih = h * .56; iw = ih * 16 / 9; x = w / 2 - iw * (.33 + p.x * .22); y = h * .345; }
+    var AR = 1445 / 1088;
+    if (wide) { iw = w; ih = iw / AR; x = 0; y = Math.max(h * .20 - .168 * ih, Math.min(h * .03, h - .80 * ih)); if (y + ih < h) { ih = h - y; iw = ih * AR; x = (w - iw) / 2; } }
+    else { ih = h * .50; iw = ih * AR; if (iw < w) { iw = w; ih = iw / AR; } var hv = w / iw / 2, cx = Math.min(1 - hv, Math.max(hv, .37 + p.x * .27)); x = w / 2 - iw * cx; y = h * .355; }
     view = [x / w, y / h, w / iw, h / ih];
   }
   function draw(t) {
@@ -118,7 +123,7 @@ void main(){
     last = [x, y]; painting = 110;
   }
   var n = 0, im = src.map(function (u) { var i = new Image(); i.onload = function () { if (++n < src.length) return;
-    tex(0, im[0], true); tex(1, im[1], true); tex(2, im[2], true); tex(3, hand[0]); tex(4, dry[0]); tex(5, order(11, [.50, .585, .67, .76, .43, .87, .97, .31, .18, .05], 0)); tex(6, order(29, [.45, .54, .63, .72, .82, .93, .34, .22, .09, .99], 1));
+    tex(0, im[0], true); tex(1, im[1], true); tex(2, im[2], true); tex(3, hand[0]); tex(4, dry[0]); tex(5, order(11, [.45, .54, .37, .63, .71, .30, .80, .89, .98, .22, .13, .03], 0)); tex(6, order(29, [.41, .50, .59, .67, .33, .75, .85, .94, .26, .17, .08, .01], 1));
     ['A', 'C', 'R', 'H', 'D', 'U', 'W'].forEach(function (k, j) { gl.uniform1i(loc[k], j); }); fit(); frame(); requestAnimationFrame(draw); done && done(); }; i.src = u; return i; });
   addEventListener('resize', fit); cv.addEventListener('webglcontextlost', function () { dead = true; });
   return { p: p, touch: function () { dirty = true; }, stroke: stroke, lift: function () { last = null; } };

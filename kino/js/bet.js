@@ -2,10 +2,10 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
-  var film = $('.film'), cv = $('.stage canvas'), beats = $$('.beat'), go = $$('.go button'), q = $('.qalaq'), t = 0, intro = { v: 0 }, cur = 0, u = null;
+  var film = $('.film'), cv = $('.stage canvas'), beats = $$('.beat'), go = $$('.go button'), q = $('.qalaq'), t = 0, cur = 0, u = null;
   var seg = function (a, b) { var x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x; };
   function paint() {
-    if (u) { u.p.a = Math.max(intro.v * (1 - seg(0, .05)) + intro.v * seg(0, .05), intro.v + (1 - intro.v) * seg(.03, .30)); u.p.b = seg(.42, .63); u.p.k = seg(.74, .95); u.p.x = t; u.touch(); }
+    if (u) { u.p.a = seg(.03, .30); u.p.b = seg(.42, .63); u.p.k = seg(.74, .95); u.p.x = t; u.touch(); }
     var n = t < .19 ? 0 : t < .51 ? 1 : t < .80 ? 2 : 3;
     if (n !== cur) { cur = n; beats.forEach(function (b, i) { b.classList.toggle('on', (i >> 1) === n); }); go.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n); }); }
     dark();
@@ -17,7 +17,7 @@
   if (!calm) st = ScrollTrigger.create({ trigger: film, start: 'top top', end: 'bottom bottom', animation: gsap.fromTo({ v: 0 }, { v: 0 }, { v: 1, ease: 'none', onUpdate: function () { set(this.targets()[0].v); } }), scrub: .5 });
   go.forEach(function (b) { b.addEventListener('click', function () { var v = +b.dataset.t; if (st) window.scrollTo({ top: st.start + (st.end - st.start) * v, behavior: 'smooth' }); else set(v); }); });
 
-  try { u = Ui(cv, ['img/ui-0.webp', 'img/ui-1.webp', 'img/ui-2.webp'], function () { root.classList.add('gl'); paint(); if (!calm) gsap.to(intro, { v: .20, duration: 2.6, delay: .5, ease: 'power2.inOut', onUpdate: paint }); }); } catch (e) { u = null; }
+  try { u = Ui(cv, ['img/ui-0.webp?v=5', 'img/ui-1.webp?v=5', 'img/ui-2.webp?v=5'], function () { root.classList.add('gl'); paint(); }); } catch (e) { u = null; }
   if (u) {
     var down = false, a = 0, lx = 0, ly = 0;
     cv.addEventListener('pointermove', function (e) {
@@ -31,8 +31,8 @@
   /* таң: клинкерден бастап бүкіл үйге дейін алыстаймыз */
   if (!calm) {
     var small = innerWidth <= 760, im = $('.hold img');
-    gsap.set(im, { transformOrigin: small ? '40% 62%' : '80% 62%' });
-    gsap.timeline({ scrollTrigger: { trigger: '.tan', start: 'top top', end: 'bottom bottom', scrub: .5 } }).fromTo(im, { scale: small ? 2.5 : 2.7 }, { scale: 1, ease: 'power2.inOut', duration: 1 }, 0).fromTo('.hold h2', { autoAlpha: 0, y: 30, filter: 'blur(10px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', ease: 'power2.out', duration: .25 }, .52).fromTo('.hold p', { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, .8);
+    gsap.set(im, { transformOrigin: small ? '62% 52%' : '100% 52%' });
+    gsap.timeline({ scrollTrigger: { trigger: '.tan', start: 'top top', end: 'bottom bottom', scrub: .5 } }).fromTo(im, { scale: small ? 3 : 2.5 }, { scale: 1, ease: 'power2.inOut', duration: 1 }, 0).fromTo('.hold h2', { autoAlpha: 0, y: 30, filter: 'blur(10px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', ease: 'power2.out', duration: .25 }, .52).fromTo('.hold p', { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, .8);
     $$('.stack article>img').forEach(function (i) { gsap.fromTo(i, { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: i.parentNode, start: 'top bottom', end: 'top top', scrub: true } }); });
   }
   $$('.zh li').forEach(function (l) { ScrollTrigger.create({ trigger: l, start: 'top 72%', onEnter: function () { l.classList.add('lit'); }, onLeaveBack: function () { l.classList.remove('lit'); } }); });
