@@ -17,7 +17,7 @@
   if (!calm) st = ScrollTrigger.create({ trigger: film, start: 'top top', end: 'bottom bottom', animation: gsap.fromTo({ v: 0 }, { v: 0 }, { v: 1, ease: 'none', onUpdate: function () { set(this.targets()[0].v); } }), scrub: .5 });
   go.forEach(function (b) { b.addEventListener('click', function () { var v = +b.dataset.t; if (st) window.scrollTo({ top: st.start + (st.end - st.start) * v, behavior: 'smooth' }); else set(v); }); });
 
-  try { u = Ui(cv, ['img/ui-0.webp?v=5', 'img/ui-1.webp?v=5', 'img/ui-2.webp?v=5'], function () { root.classList.add('gl'); paint(); }); } catch (e) { u = null; }
+  try { u = Ui(cv, ['img/ui-0.webp?v=7', 'img/ui-1.webp?v=7', 'img/ui-2.webp?v=7'], function () { root.classList.add('gl'); paint(); }); } catch (e) { u = null; }
   if (u) {
     var down = false, a = 0, lx = 0, ly = 0;
     cv.addEventListener('pointermove', function (e) {
@@ -41,11 +41,22 @@
 
   /* мәтінді бөлімдерде шапка төмен түскенде жиналады */
   var top = $('.top'); ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (s) { top.classList.toggle('away', !!plain && s.direction > 0); } });
-  /* материал: жаңа қабат қалақпен жағылғандай ашылады */
-  var M = { w: [['Milano сылағы', 't-milano', 'w-milano'], ['ашық травертин', 't-trav-ashyq', 'w-trav-ashyq'], ['қоңыр травертин', 't-trav-qonyr', 'w-trav-qonyr']], k: [['графит', 't-klinker-grafit', 'w-klinker-grafit'], ['қоңыр', 't-klinker-qonyr', 'w-klinker-qonyr'], ['керек емес', '', '']], c: [['қара гранит', 't-galaxy-s', 'w-galaxy'], ['қоңыр гранит', 't-tan-s', 'w-tan'], ['сұр гранит', 't-sur-s', 'w-sur']] }, S = { w: 0, k: 0, c: 0 };
-  function lay(k) { var m = M[k][S[k]], b = $('.lay.' + k); if (k === 'k') $('.wall').classList.toggle('nok', !m[2]); if (!m[2]) return; var i = new Image(); i.alt = ''; i.onload = function () { b.appendChild(i); var z = calm ? null : i.animate([{ clipPath: 'polygon(0 0,0 0,-12% 100%,-12% 100%)' }, { clipPath: 'polygon(0 0,112% 0,100% 100%,-12% 100%)' }], { duration: 620, easing: 'cubic-bezier(.77,0,.175,1)' }); var f = function () { while (b.children.length > 1 && b.firstChild !== i) b.removeChild(b.firstChild); }; z ? z.onfinish = f : f(); }; i.src = 'img/' + m[2] + '.webp'; }
-  function say() { $$('.pick fieldset').forEach(function (f) { $('output', f).textContent = M[f.dataset.k][S[f.dataset.k]][0]; }); $('#send').href = 'https://wa.me/77080115050?text=' + encodeURIComponent('Сәлеметсіз бе! Сайттан таңдағаным: қабырға ' + M.w[S.w][0] + ', клинкер ' + M.k[S.k][0] + ', цоколь ' + M.c[S.c][0] + '. Осыны үйіме есептеп бере аласыз ба?'); }
-  $$('.pick fieldset').forEach(function (f) { var k = f.dataset.k; M[k].forEach(function (m, n) { var l = document.createElement('label'); l.title = m[0]; l.innerHTML = '<input type="radio" name="' + k + '"' + (n ? '' : ' checked') + ' aria-label="' + m[0] + '"><i style="' + (m[1] ? 'background-image:url(img/' + m[1] + '.webp)' : 'background:linear-gradient(to top right,#fff 48%,#7b87a3 48.5%,#7b87a3 51.5%,#fff 52%)') + '"></i>'; l.firstChild.addEventListener('change', function () { S[k] = n; lay(k); say(); }); $('div', f).appendChild(l); }); }); say();
+  /* материал: үлгіні басқанда үйдің өзі өзгереді */
+  var M = { w: [['Ақ сылақ', 't-milano', ''], ['Ашық травертин', 's-trav-ashyq', 'm-w-ashyq'], ['Қоңыр травертин', 's-trav-qonyr', 'm-w-qonyr']], k: [['Графит', 't-klinker-grafit', ''], ['Қоңыр', 't-klinker-qonyr', 'm-k-qonyr'], ['Клинкерсіз', '', 'm-k-joq']], c: [['Қара гранит', 't-galaxy-s', ''], ['Қоңыр гранит', 't-tan-s', 'm-c-tan'], ['Сұр гранит', 't-sur-s', 'm-c-sur']] }, S = { w: 0, k: 0, c: 0 }, box = $('.pick'), used = false;
+  function file(k) { var f = M[k][S[k]][2]; return k === 'k' && S.k === 2 && S.w ? f + (S.w === 1 ? '-ashyq' : '-qonyr') : f; }
+  function lay(k) {
+    var b = $('.lay.' + k), f = file(k), old = [].slice.call(b.children), slide = { duration: 520, easing: 'cubic-bezier(.77,0,.175,1)' };
+    function clear() { b.replaceChildren.apply(b, [].slice.call(b.children).filter(function (o) { return old.indexOf(o) < 0; })); }
+    if (!f) { if (calm || !old.length) { clear(); return; } old.forEach(function (o) { o.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], slide).onfinish = clear; }); return; }
+    var i = new Image(); i.alt = '';
+    i.onload = function () { if (file(k) !== f) return; b.appendChild(i); if (calm) { clear(); return; } i.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], slide).onfinish = clear; };
+    i.src = 'img/' + f + '.webp?v=7';
+  }
+  function pick(k, n) { S[k] = n; $('fieldset[data-k=' + k + '] label:nth-child(' + (n + 1) + ') input', box).checked = true; lay(k); if (k === 'w' && S.k === 2) lay('k'); say(); }
+  function say() { $('#send').href = 'https://wa.me/77080115050?text=' + encodeURIComponent('Сәлеметсіз бе! Сайттан таңдағаным. Қабырға: ' + M.w[S.w][0] + '. Клинкер: ' + M.k[S.k][0] + '. Цоколь: ' + M.c[S.c][0] + '. Осыны үйіме есептеп бере аласыз ба?'); }
+  $$('fieldset', box).forEach(function (f) { var k = f.dataset.k; M[k].forEach(function (m, n) { var l = document.createElement('label'); l.innerHTML = '<input type="radio" name="' + k + '"' + (n ? '' : ' checked') + '><i style="background:' + (m[1] ? 'url(img/' + m[1] + '.webp) center/cover' : '#e2dcd1') + '"></i><span>' + m[0] + '</span>'; l.firstChild.addEventListener('change', function () { used = true; pick(k, n); }); $('div', f).appendChild(l); }); }); say();
+  /* бір рет өзі ауысып көрсетеді: басуға болатыны көрініп тұрсын */
+  ScrollTrigger.create({ trigger: '.try', start: 'top 45%', once: true, onEnter: function () { ['m-w-ashyq', 'm-w-qonyr', 'm-k-qonyr', 'm-k-joq', 'm-c-tan', 'm-c-sur'].forEach(function (n) { new Image().src = 'img/' + n + '.webp?v=7'; }); setTimeout(function () { if (!used) pick('w', 1); }, 1100); } });
   document.fonts && document.fonts.ready.then(function () { ScrollTrigger.refresh(); }); addEventListener('load', function () { ScrollTrigger.refresh(); });
   window.__u = function () { return u; };
 })();
