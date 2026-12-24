@@ -17,7 +17,7 @@
   if (!calm) st = ScrollTrigger.create({ trigger: film, start: 'top top', end: 'bottom bottom', animation: gsap.fromTo({ v: 0 }, { v: 0 }, { v: 1, ease: 'none', onUpdate: function () { set(this.targets()[0].v); } }), scrub: .5 });
   go.forEach(function (b) { b.addEventListener('click', function () { var v = +b.dataset.t; if (st) window.scrollTo({ top: st.start + (st.end - st.start) * v, behavior: 'smooth' }); else set(v); }); });
 
-  try { u = Ui(cv, [B + 'img/ui-0.webp?v=13', B + 'img/ui-1.webp?v=13', B + 'img/ui-2.webp?v=13'], function () { root.classList.add('gl'); paint(); }); } catch (e) { u = null; }
+  try { u = Ui(cv, [B + 'img/ui-0.webp?v=14', B + 'img/ui-1.webp?v=14', B + 'img/ui-2.webp?v=14'], function () { root.classList.add('gl'); paint(); }); } catch (e) { u = null; }
   if (u) {
     var down = false, a = 0, lx = 0, ly = 0;
     cv.addEventListener('pointermove', function (e) {
@@ -51,13 +51,13 @@
     if (!f) { if (calm || !old.length) { clear(); return; } old.forEach(function (o) { o.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], slide).onfinish = clear; }); return; }
     var i = new Image(); i.alt = '';
     i.onload = function () { if (file(k) !== f) return; b.appendChild(i); if (calm) { clear(); return; } i.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], slide).onfinish = clear; };
-    i.src = B + 'img/' + f + '.webp?v=13';
+    i.src = B + 'img/' + f + '.webp?v=14';
   }
   function pick(k, n) { S[k] = n; $('fieldset[data-k=' + k + '] label:nth-child(' + (n + 1) + ') input', box).checked = true; lay(k); if (k === 'w' && S.k === 2) lay('k'); say(); }
   function say() { $('#send').href = 'https://wa.me/77080115050?text=' + encodeURIComponent(ru ? 'Здравствуйте! Мой вариант с сайта. Стены: ' + M.w[S.w][0] + '. Клинкер: ' + M.k[S.k][0] + '. Цоколь: ' + M.c[S.c][0] + '. Можете рассчитать это для моего дома?' : 'Сәлеметсіз бе! Сайттан таңдағаным. Қабырға: ' + M.w[S.w][0] + '. Клинкер: ' + M.k[S.k][0] + '. Цоколь: ' + M.c[S.c][0] + '. Осыны үйіме есептеп бере аласыз ба?'); }
   $$('fieldset', box).forEach(function (f) { var k = f.dataset.k; M[k].forEach(function (m, n) { var l = document.createElement('label'); l.innerHTML = '<input type="radio" name="' + k + '"' + (n ? '' : ' checked') + '><i style="background:' + (m[1] ? 'url(' + B + 'img/' + m[1] + '.webp) center/cover' : '#e2dcd1') + '"></i><span>' + m[0] + '</span>'; l.firstChild.addEventListener('change', function () { used = true; pick(k, n); }); $('div', f).appendChild(l); }); }); say();
   /* бір рет өзі ауысып көрсетеді: басуға болатыны көрініп тұрсын */
-  ScrollTrigger.create({ trigger: '.try', start: 'top 45%', once: true, onEnter: function () { ['m-w-ashyq', 'm-w-qonyr', 'm-k-qonyr', 'm-k-joq', 'm-c-tan', 'm-c-sur'].forEach(function (n) { new Image().src = B + 'img/' + n + '.webp?v=13'; }); setTimeout(function () { if (!used) pick('w', 1); }, 1100); } });
+  ScrollTrigger.create({ trigger: '.try', start: 'top 45%', once: true, onEnter: function () { ['m-w-ashyq', 'm-w-qonyr', 'm-k-qonyr', 'm-k-joq', 'm-c-tan', 'm-c-sur'].forEach(function (n) { new Image().src = B + 'img/' + n + '.webp?v=14'; }); setTimeout(function () { if (!used) pick('w', 1); }, 1100); } });
   window.sapaPick = function () { return used ? [M.w[S.w][0], M.k[S.k][0], M.c[S.c][0]].join(', ') : ''; };
   /* WhatsApp белгісі: бірінші экранда, формада және соңында өз батырмасы бар, қалған жерде осы көрінеді */
   var wa = $('.wa'), form = $('.otinim');
